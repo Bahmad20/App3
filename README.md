@@ -11,3 +11,7 @@ The app keeps its sample learning content in a Python list, so it does not need 
 3. Open `http://127.0.0.1:5000` in your browser.
 
 The development server uses Flask's debug mode. For deployment, use a production server such as Gunicorn.
+
+## Deploy on Render
+
+In your Render web service's **Environment** settings, add a variable named `SECRET_KEY` and paste in a newly generated, private value. Flask uses this setting to sign session data; the app generates a temporary key automatically when `SECRET_KEY` is not set locally.

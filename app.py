@@ -1,6 +1,10 @@
+import os
+import secrets
+
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_urlsafe(48)
 
 FLASHCARDS = [
     {
