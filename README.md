@@ -1,8 +1,8 @@
 # Study Grove
 
-Study Grove is a small, beginner-friendly flashcard app built with Python and Flask. Students can practice with short study cards, write down a guess, and compare it with an example answer and explanation. The topic helper also provides plain-language explanations for Python variables, lists, and Flask routes.
+Study Grove is a small, beginner-friendly flashcard app built with Python and Flask. Students can create flashcards about any topic, practice their answers, and review their own explanations.
 
-The app keeps its sample learning content in a Python list, so it does not need a database. Bootstrap 5 is loaded from its CDN for responsive styling.
+The app stores starter and user-added cards in a JSON file, so it does not need a database. Cards remain available after the app restarts. Bootstrap 5 is loaded from its CDN for responsive styling.
 
 ## Run locally
 
@@ -15,3 +15,5 @@ The development server uses Flask's debug mode. For deployment, use a production
 ## Deploy on Render
 
 In your Render web service's **Environment** settings, add a variable named `SECRET_KEY` and paste in a newly generated, private value. Flask uses this setting to sign session data; the app generates a temporary key automatically when `SECRET_KEY` is not set locally.
+
+To keep added cards after a Render deploy or restart, attach a persistent disk to the web service with the mount path `/var/data`, then set `FLASHCARDS_FILE` to `/var/data/flashcards.json` in the service's **Environment** settings. Without a persistent disk, Render's normal filesystem can be reset when the service is redeployed.

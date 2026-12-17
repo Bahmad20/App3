@@ -7,16 +7,16 @@
   <div class="col-lg-7">
     <span class="badge text-bg-success mb-3">A little practice goes a long way</span>
     <h1 class="display-4 fw-bold">Grow what you know.</h1>
-    <p class="lead text-secondary">Study Grove makes learning bite-sized and friendly. Flip through flashcards, try an answer, and get a plain-language explanation whenever a topic feels tricky.</p>
+    <p class="lead text-secondary">Study Grove makes learning bite-sized and friendly. Create flashcards about any topic, then practice whenever you're ready.</p>
     <a class="btn btn-success btn-lg me-2" href="{{ url_for('study') }}">Start studying</a>
-    <a class="btn btn-outline-success btn-lg" href="{{ url_for('explain') }}">Explain a topic</a>
+    <a class="btn btn-outline-secondary btn-lg mt-2 mt-sm-0" href="{{ url_for('add_card') }}">Make a card</a>
   </div>
   <div class="col-lg-5">
     <div class="card shadow-sm">
       <div class="card-body p-4">
         <div class="display-3" aria-hidden="true">🪴</div>
         <h2 class="h4 mt-3">Your study garden</h2>
-        <p class="mb-0 text-secondary">There are {{ card_count }} starter cards ready to explore. No scores, no pressure—just practice.</p>
+        <p class="mb-0 text-secondary">There are {{ card_count }} cards ready to explore. Add cards about any topic, and they'll be saved for next time.</p>
       </div>
     </div>
   </div>

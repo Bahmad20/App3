@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Add a card | Study Grove{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h2 mb-2">Plant a new study card 🌱</h1>
+    <p class="text-secondary mb-4">Choose a topic, write a question, and add an answer with an explanation for your future self.</p>
+    <form class="card shadow-sm" method="post" action="{{ url_for('add_card') }}">
+      <div class="card-body p-4">
+        {% if error %}
+        <div class="alert alert-warning" role="alert">{{ error }}</div>
+        {% endif %}
+        <div class="mb-3">
+          <label class="form-label" for="topic">Topic</label>
+          <input class="form-control" id="topic" name="topic" value="{{ form_values.topic }}" placeholder="For example: Photosynthesis" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="question">Flashcard question</label>
+          <textarea class="form-control" id="question" name="question" rows="2" placeholder="What do you want to remember?" required>{{ form_values.question }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="answer">Example answer</label>
+          <textarea class="form-control" id="answer" name="answer" rows="2" placeholder="Write a short answer" required>{{ form_values.answer }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="explanation">Explanation</label>
+          <textarea class="form-control" id="explanation" name="explanation" rows="3" placeholder="Explain the idea in your own words" required>{{ form_values.explanation }}</textarea>
+        </div>
+        <button class="btn btn-success" type="submit">Add my study card</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
