@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Explain a topic | Study Grove{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h2 mb-2">Let's make it clearer 💡</h1>
+    <p class="text-secondary mb-4">Choose a topic and get a short, friendly explanation.</p>
+    <form class="card shadow-sm mb-4" method="post" action="{{ url_for('explain') }}">
+      <div class="card-body p-4">
+        <label for="topic" class="form-label">Pick a topic</label>
+        <div class="input-group">
+          <select class="form-select" id="topic" name="topic" required>
+            <option value="" {% if not selected_topic %}selected{% endif %} disabled>Choose one...</option>
+            {% for card in topics %}
+            <option value="{{ card.topic }}" {% if selected_topic == card.topic %}selected{% endif %}>{{ card.topic }}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-success" type="submit">Explain it</button>
+        </div>
+      </div>
+    </form>
+
+    {% if selected_card %}
+    <section class="card border-start border-success border-4 shadow-sm" aria-live="polite">
+      <div class="card-body p-4">
+        <h2 class="h4">{{ selected_card.topic }}</h2>
+        <p class="mb-0">{{ selected_card.explanation }}</p>
+      </div>
+    </section>
+    {% elif selected_topic %}
+    <div class="alert alert-warning" role="status">That topic isn't in our study set yet. Please choose one from the list.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
